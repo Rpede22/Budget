@@ -1,0 +1,705 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:BudgetProgram.ViewModels"
+        xmlns:models="using:BudgetProgram.Models"
+        x:Class="BudgetProgram.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Budget Program"
+        Width="1520"
+  Height="940"
+  MinWidth="1220"
+  MinHeight="760">
+
+  <Grid ColumnDefinitions="330,*"
+  Margin="24">
+
+    <Border Grid.Column="0"
+      Background="{StaticResource SurfaceBrush}"
+      BorderBrush="{StaticResource BorderBrush}"
+      BorderThickness="1"
+      CornerRadius="28"
+      Padding="28"
+      Margin="0,0,28,0">
+
+      <StackPanel Spacing="18">
+  <TextBlock Text="Budget Program"
+       FontSize="40"
+       FontWeight="Bold"
+       Foreground="{StaticResource AccentSoftBrush}" />
+
+  <Border Height="1"
+    Background="{StaticResource BorderBrush}"
+    Margin="0,10,0,8" />
+
+  <TextBlock Text="Navigation"
+       FontSize="18"
+       FontWeight="SemiBold" />
+
+  <Button Classes="sidebar"
+    Content="Overview"
+    Command="{Binding NavigateCommand}"
+    CommandParameter="Overview" />
+
+  <Button Classes="sidebar"
+    Content="Budgetplaner"
+    Command="{Binding NavigateCommand}"
+    CommandParameter="Plans" />
+
+  <Button Classes="sidebar"
+    Content="Indstillinger"
+    Command="{Binding NavigateCommand}"
+    CommandParameter="Settings" />
+
+      </StackPanel>
+    </Border>
+
+    <ScrollViewer Grid.Column="1"
+                  VerticalScrollBarVisibility="Auto">
+      <StackPanel Spacing="26">
+        <!-- OVERVIEW -->
+        <StackPanel IsVisible="{Binding IsOverviewPage}"
+                    Spacing="26">
+        <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto"
+            ColumnSpacing="10">
+          <TextBlock Text="Overview"
+             FontSize="56"
+             FontWeight="Bold"
+             Foreground="{StaticResource AccentSoftBrush}"
+             VerticalAlignment="Center" />
+        </Grid>
+
+        <Border Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="30"
+                Padding="30">
+                    <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                RowSpacing="18">
+
+            <Grid ColumnDefinitions="Auto,*,Auto"
+                ColumnSpacing="18"
+                VerticalAlignment="Center">
+              <Button Content="← Måned"
+                  Width="120"
+                  Command="{Binding PreviousMonthCommand}" />
+
+              <StackPanel Grid.Column="1"
+                    Spacing="2"
+                    HorizontalAlignment="Center">
+              <TextBlock Text="{Binding CurrentBudgetDistributionTitle}"
+                     FontSize="26"
+                     FontWeight="Bold"
+                     HorizontalAlignment="Center" />
+
+              <TextBlock Text="{Binding CurrentMonthLabel}"
+                FontSize="22"
+                FontWeight="SemiBold"
+                HorizontalAlignment="Center"
+                Foreground="{StaticResource TextPrimaryBrush}" />
+              </StackPanel>
+
+              <Button Grid.Column="2"
+                  Content="Måned →"
+                  Width="120"
+                  Command="{Binding NextMonthCommand}" />
+            </Grid>
+
+            <TextBlock Grid.Row="1"
+                   Text="Cirklen viser hvordan det aktuelle månedsbudget er fordelt på kategorier."
+                       FontSize="16"
+                       Foreground="{StaticResource TextMutedBrush}" />
+
+                 <Grid Grid.Row="2"
+                ColumnDefinitions="320,*"
+                RowDefinitions="Auto,Auto"
+                ColumnSpacing="24"
+                RowSpacing="10">
+              <Border Width="280"
+                      Height="280"
+                  Grid.Row="0"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Top"
+                      Background="{StaticResource CardBrush}"
+                      CornerRadius="140"
+                      ClipToBounds="True"
+                      IsVisible="{Binding HasPieData}">
+                <ItemsControl ItemsSource="{Binding PieSlices}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <Canvas Width="280"
+                              Height="280" />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="models:PieSliceViewModel">
+                      <Path Data="{Binding PathData}"
+                            Fill="{Binding FillColor}"
+                            Stretch="None" />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </Border>
+
+              <TextBlock Text="Tilføj budgetposter under Budget for at se fordelingen."
+                       Grid.Row="0"
+                         Foreground="{StaticResource TextMutedBrush}"
+                         VerticalAlignment="Center"
+                         IsVisible="{Binding HasNoPieData}" />
+
+              <StackPanel Grid.Row="1"
+                          Spacing="10"
+                          HorizontalAlignment="Center">
+                <TextBlock Text="{Binding AllocatedForCurrentPeriodTitle}"
+                           FontSize="16"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource TextMutedBrush}"
+                           HorizontalAlignment="Center" />
+
+                <TextBlock Text="{Binding AllocatedForCurrentPeriodDisplay}"
+                           FontSize="20"
+                           FontWeight="SemiBold"
+                           HorizontalAlignment="Center" />
+
+                <TextBlock Text="{Binding CurrentPeriodBudgetTitle}"
+                           FontSize="16"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource TextMutedBrush}"
+                           HorizontalAlignment="Center" />
+
+                <TextBlock Text="{Binding CurrentPeriodBudgetDisplay}"
+                           FontSize="20"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource AccentSoftBrush}"
+                           HorizontalAlignment="Center" />
+              </StackPanel>
+
+              <ItemsControl Grid.Column="1"
+                            Grid.RowSpan="2"
+                            ItemsSource="{Binding PieSlices}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="models:PieSliceViewModel">
+                    <Border Background="{StaticResource CardBrush}"
+                            CornerRadius="14"
+                            Padding="14"
+                            Margin="0,0,0,10">
+                      <Grid ColumnDefinitions="18,*">
+                        <Ellipse Width="12"
+                                 Height="12"
+                                 Fill="{Binding FillColor}"
+                                 VerticalAlignment="Center" />
+
+                        <TextBlock Grid.Column="1"
+                                   Text="{Binding Label}"
+                                   FontSize="16"
+                                   VerticalAlignment="Center" />
+                      </Grid>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </Grid>
+
+            <TextBlock Grid.Row="3"
+                       Text="{Binding BudgetExceededMessage}"
+                       Foreground="{StaticResource DangerBrush}"
+                       FontWeight="SemiBold"
+                       HorizontalAlignment="Center"
+                       IsVisible="{Binding IsBudgetExceeded}" />
+          </Grid>
+        </Border>
+
+        <Border Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="30"
+                Padding="30">
+          <Grid RowDefinitions="Auto,Auto,*,Auto"
+                RowSpacing="24">
+
+            <Grid ColumnDefinitions="Auto,*,Auto"
+                  ColumnSpacing="14">
+              <Button Content="← År"
+                      Width="100"
+                      Command="{Binding PreviousYearCommand}" />
+
+              <TextBlock Grid.Column="1"
+                         Text="{Binding CurrentYear}"
+                         FontSize="24"
+                         FontWeight="SemiBold"
+                         HorizontalAlignment="Center"
+                         VerticalAlignment="Center" />
+
+              <Button Grid.Column="2"
+                      Content="År →"
+                      Width="100"
+                      Command="{Binding NextYearCommand}" />
+            </Grid>
+
+            <TextBlock Grid.Row="1"
+                       Text="Årets budget fordelt på måneder."
+                       FontSize="16"
+                       Foreground="{StaticResource TextMutedBrush}" />
+
+            <ScrollViewer Grid.Row="2"
+                          HorizontalScrollBarVisibility="Auto"
+                          VerticalScrollBarVisibility="Disabled">
+              <ItemsControl ItemsSource="{Binding YearData}"
+                            HorizontalAlignment="Center">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="14"
+                                VerticalAlignment="Bottom"
+                                HorizontalAlignment="Center" />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="models:YearMonthSummary">
+                    <StackPanel Width="66"
+                                Spacing="8"
+                                VerticalAlignment="Bottom">
+                      <Border Height="{Binding BarHeight}"
+                              Background="{StaticResource CardBrush}"
+                              CornerRadius="12,12,0,0"
+                              ClipToBounds="True"
+                              VerticalAlignment="Bottom">
+                        <ItemsControl ItemsSource="{Binding Segments}">
+                          <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                              <StackPanel Orientation="Vertical"
+                                          VerticalAlignment="Bottom"
+                                          Spacing="0" />
+                            </ItemsPanelTemplate>
+                          </ItemsControl.ItemsPanel>
+
+                          <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="models:YearMonthCategorySlice">
+                              <Border Height="{Binding Height}"
+                                      Background="{Binding FillColor}"
+                                      VerticalAlignment="Bottom" />
+                            </DataTemplate>
+                          </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                      </Border>
+
+                      <TextBlock Text="{Binding MonthLabel}"
+                                 HorizontalAlignment="Center"
+                                 FontWeight="SemiBold" />
+
+                      <TextBlock Text="{Binding Budget, StringFormat='{}{0:N0}'}"
+                                 HorizontalAlignment="Center"
+                                 FontSize="13"
+                                 FontWeight="SemiBold"
+                                 Foreground="{StaticResource AccentSoftBrush}" />
+
+                      <TextBlock Text="{Binding Allocated, StringFormat='{}{0:N0}'}"
+                                 HorizontalAlignment="Center"
+                                 FontSize="13"
+                                 Foreground="White" />
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </ScrollViewer>
+
+            <TextBlock Grid.Row="3"
+                       Text="{Binding YearlyTotalDisplay}"
+                       HorizontalAlignment="Center"
+                       FontSize="22"
+                       FontWeight="Bold"
+                       Foreground="{StaticResource AccentSoftBrush}" />
+          </Grid>
+        </Border>
+      </StackPanel>
+
+      <!-- BUDGET -->
+      <StackPanel IsVisible="{Binding IsBudgetPage}"
+                  Spacing="26">
+        <TextBlock Text="Budget"
+                   FontSize="56"
+                   FontWeight="Bold"
+                   Foreground="{StaticResource AccentSoftBrush}" />
+
+        <Border Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="30"
+                Padding="30">
+          <StackPanel Spacing="18">
+            <Grid ColumnDefinitions="Auto,Auto"
+                  ColumnSpacing="12">
+              <ComboBox Width="180"
+                        Height="44"
+                        ItemsSource="{Binding MonthOptions}"
+                        SelectedIndex="{Binding SelectedBudgetMonthIndex, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+              <ComboBox Grid.Column="1"
+                        Width="140"
+                        Height="44"
+                        ItemsSource="{Binding BudgetYearOptions}"
+                        SelectedItem="{Binding SelectedBudgetYear, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*"
+                  ColumnSpacing="24">
+              <StackPanel Spacing="12">
+                <TextBlock Text="Standard månedsbudget"
+                           FontSize="26"
+                           FontWeight="Bold" />
+
+                <TextBox Width="320"
+                         Height="50"
+                         HorizontalAlignment="Left"
+                         IsEnabled="{Binding CanEditDefaultMonthlyBudget}"
+                         Text="{Binding DefaultMonthlyBudgetInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                         Watermark="Standard budget"
+                         Background="#1A2B5C"
+                         Foreground="#F3F7FF"
+                         BorderBrush="#7FA9FF"
+                         BorderThickness="2"
+                         Padding="12"
+                         FontSize="16" />
+
+                <StackPanel Orientation="Horizontal"
+                            Spacing="10">
+                  <Button Classes="accent"
+                          Content="Lås standardbudget"
+                          Width="200"
+                          Command="{Binding SaveDefaultMonthlyBudgetCommand}" />
+
+                  <Button Content="Rediger"
+                          Width="120"
+                          Command="{Binding UnlockDefaultMonthlyBudgetCommand}" />
+                </StackPanel>
+              </StackPanel>
+
+              <StackPanel Grid.Column="1"
+                          Spacing="12">
+                <TextBlock Text="Særtilfælde for valgt måned"
+                           FontSize="26"
+                           FontWeight="Bold" />
+
+                <TextBox Width="320"
+                         Height="50"
+                         HorizontalAlignment="Left"
+                         IsEnabled="{Binding CanEditMonthlyBudget}"
+                         Text="{Binding MonthlyIncomeInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                         Watermark="Override for denne måned"
+                         Background="#1A2B5C"
+                         Foreground="#F3F7FF"
+                         BorderBrush="#7FA9FF"
+                         BorderThickness="2"
+                         Padding="12"
+                         FontSize="16" />
+
+                <StackPanel Orientation="Horizontal"
+                            Spacing="10">
+                  <Button Classes="accent"
+                          Content="Gem særtilfælde"
+                          Width="190"
+                          Command="{Binding SaveMonthlyBudgetCommand}" />
+
+                  <Button Content="Rediger"
+                          Width="120"
+                          Command="{Binding UnlockMonthlyBudgetCommand}" />
+                </StackPanel>
+              </StackPanel>
+            </Grid>
+
+            <TextBlock Text="{Binding SelectedPeriodBudgetTitle}"
+                       FontSize="16"
+                       FontWeight="SemiBold"
+                       Foreground="{StaticResource TextMutedBrush}"
+                       HorizontalAlignment="Left" />
+
+            <TextBlock Text="{Binding SelectedPeriodBudgetDisplay}"
+                       FontSize="20"
+                       FontWeight="SemiBold"
+                       Foreground="{StaticResource AccentSoftBrush}"
+                       HorizontalAlignment="Left" />
+
+            <TextBlock Text="Tilføj budgetpost"
+                       FontSize="22"
+                       FontWeight="SemiBold"
+                       Margin="0,10,0,0" />
+
+            <Grid ColumnDefinitions="220,220,220,130"
+                  ColumnSpacing="12"
+                  RowDefinitions="Auto,Auto,Auto"
+                  RowSpacing="12">
+              <TextBox Grid.Column="0"
+                       Text="{Binding PlanAmountInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                       Watermark="Beløb"
+                       Height="50"
+                       VerticalAlignment="Center" />
+
+              <ComboBox Grid.Column="1"
+                        ItemsSource="{Binding Categories}"
+                        SelectedItem="{Binding SelectedCategory, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                        Height="50"
+                        VerticalAlignment="Center" />
+
+              <ComboBox Grid.Column="2"
+                        ItemsSource="{Binding FrequencyOptions}"
+                        SelectedItem="{Binding SelectedFrequency, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                        Height="50"
+                        VerticalAlignment="Center" />
+
+              <Button Grid.Column="3"
+                      Classes="accent"
+                      Content="Tilføj"
+                      Height="50"
+                      Width="130"
+                      HorizontalAlignment="Left"
+                      Command="{Binding AddPlanCommand}" />
+
+              <TextBlock Grid.Row="1"
+                         Grid.ColumnSpan="4"
+                         Text="Månedligt gælder alle måneder. Vælg 'Valgte måneder' for at fordele til specifikke måneder(Gælder kun indeværende år)."
+                         Foreground="{StaticResource TextMutedBrush}" />
+
+              <Border Grid.Row="2"
+                      Grid.ColumnSpan="4"
+                      Background="{StaticResource CardBrush}"
+                      CornerRadius="12"
+                      Padding="12"
+                      IsVisible="{Binding IsCustomMonthsFrequency}">
+                <StackPanel Spacing="10">
+                  <TextBlock Text="Vælg måneder"
+                             FontWeight="SemiBold" />
+
+                  <ItemsControl ItemsSource="{Binding MonthSelections}">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal"
+                                   ItemWidth="145"
+                                   ItemHeight="34" />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="models:MonthSelectionItem">
+                        <CheckBox Content="{Binding MonthName}"
+                                  IsChecked="{Binding IsSelected, Mode=TwoWay}" />
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </Border>
+            </Grid>
+
+            <TextBlock Text="{Binding StatusMessage}"
+                       Foreground="{StaticResource TextMutedBrush}" />
+
+            <TextBlock Text="Eksisterende budgetposter"
+                       FontSize="22"
+                       FontWeight="SemiBold"
+                       Margin="0,10,0,0" />
+
+            <ItemsControl ItemsSource="{Binding FilteredPlans}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="models:BudgetCategoryPlan">
+                  <Border Background="{StaticResource CardBrush}"
+                          CornerRadius="18"
+                          Padding="18"
+                          Margin="0,0,0,10">
+                    <Grid ColumnDefinitions="180,160,180,*">
+                      <TextBlock Text="{Binding Category}"
+                                 FontSize="18"
+                                 FontWeight="SemiBold"
+                                 VerticalAlignment="Center" />
+
+                      <TextBlock Grid.Column="1"
+                                 Text="{Binding Amount, StringFormat='{}{0:N2} kr.'}"
+                                 VerticalAlignment="Center"
+                                 Foreground="{StaticResource TextMutedBrush}" />
+
+                      <TextBlock Grid.Column="2"
+                                 Text="{Binding FrequencyDisplay}"
+                                 VerticalAlignment="Center"
+                                 Foreground="{StaticResource TextMutedBrush}" />
+
+                      <Button Grid.Column="3"
+                              HorizontalAlignment="Right"
+                              Classes="danger"
+                              Content="Fjern"
+                              Width="100"
+                              Command="{Binding $parent[Window].DataContext.RemovePlanCommand}"
+                              CommandParameter="{Binding .}" />
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock Text="Ingen budgetposter for den valgte måned."
+                       Foreground="{StaticResource TextMutedBrush}"
+                       IsVisible="{Binding HasNoFilteredPlans}" />
+          </StackPanel>
+        </Border>
+      </StackPanel>
+
+      <!-- SETTINGS -->
+      <StackPanel IsVisible="{Binding IsSettingsPage}"
+                  Spacing="26">
+        <TextBlock Text="Indstillinger"
+                   FontSize="56"
+                   FontWeight="Bold"
+                   Foreground="{StaticResource AccentSoftBrush}" />
+
+        <Border Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="30"
+                Padding="30">
+            <Grid RowDefinitions="Auto,Auto,Auto"
+            RowSpacing="24">
+
+          <StackPanel Spacing="16"
+                IsEnabled="{Binding CanEditSettings}"
+                Opacity="{Binding SettingsContentOpacity}">
+              <TextBlock Text="Tilføj kategori"
+                         FontSize="26"
+                         FontWeight="Bold" />
+
+              <Grid ColumnDefinitions="2*,Auto"
+                    ColumnSpacing="16">
+                <TextBox Text="{Binding NewCategoryName}"
+                         Watermark="Ny kategori" />
+
+                <Button Grid.Column="1"
+                        Classes="accent"
+                        Content="Tilføj kategori"
+                        Width="160"
+                        Command="{Binding AddCategoryCommand}" />
+              </Grid>
+            </StackPanel>
+
+            <StackPanel Grid.Row="1"
+                        Spacing="16"
+                        IsEnabled="{Binding CanEditSettings}"
+                        Opacity="{Binding SettingsContentOpacity}">
+              <TextBlock Text="Fjern kategori"
+                         FontSize="22"
+                         FontWeight="SemiBold" />
+
+              <Grid ColumnDefinitions="2*,Auto"
+                    ColumnSpacing="16">
+                <ComboBox ItemsSource="{Binding RemovableCategories}"
+                          SelectedItem="{Binding SelectedCategoryToRemove}" />
+
+                <Button Grid.Column="1"
+                        Classes="danger"
+                        Content="Fjern"
+                        Width="120"
+                        Command="{Binding RemoveCategoryCommand}" />
+              </Grid>
+
+              <TextBlock Text="{Binding StatusMessage}"
+                         Foreground="{StaticResource TextMutedBrush}" />
+            </StackPanel>
+
+            <Grid Grid.Row="2">
+              <StackPanel Spacing="16"
+                          IsEnabled="{Binding CanEditSettings}"
+                          Opacity="{Binding SettingsContentOpacity}">
+                <TextBlock Text="Kategori farver"
+                           FontSize="22"
+                           FontWeight="SemiBold" />
+
+                <TextBlock Text="Hver kategori har en standardfarve. Tryk 'Skift farve' for at vælge en af 20 farver."
+                           Foreground="{StaticResource TextMutedBrush}" />
+
+                <ItemsControl ItemsSource="{Binding CategoryColors}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="models:CategoryColorSetting">
+                      <Border Background="{StaticResource CardBrush}"
+                              CornerRadius="14"
+                              Padding="14"
+                              Margin="0,0,0,10">
+                        <Grid ColumnDefinitions="1.4*,Auto,Auto"
+                              ColumnSpacing="12">
+                          <TextBlock Text="{Binding Category}"
+                                     VerticalAlignment="Center"
+                                     FontSize="16"
+                                     FontWeight="SemiBold" />
+
+                          <Border Grid.Column="1"
+                                  Width="26"
+                                  Height="26"
+                                  CornerRadius="13"
+                                  Background="{Binding ColorHex}"
+                                  BorderBrush="{StaticResource BorderBrush}"
+                                  BorderThickness="1"
+                                  VerticalAlignment="Center" />
+
+                          <Button Grid.Column="2"
+                                  Classes="accent"
+                                  Content="Skift farve"
+                                  Width="140"
+                                  Command="{Binding $parent[Window].DataContext.OpenColorPaletteCommand}"
+                                  CommandParameter="{Binding .}" />
+                        </Grid>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+
+              <Border IsVisible="{Binding IsColorPaletteOpen}"
+                      Background="#80000000"
+                      Padding="20">
+                <Border HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Width="620"
+                        Background="{StaticResource SurfaceBrush}"
+                        BorderBrush="{StaticResource BorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="24"
+                        Padding="24">
+                  <StackPanel Spacing="16">
+                    <Grid ColumnDefinitions="*,Auto">
+                      <TextBlock Text="{Binding SelectedCategoryColorTitle}"
+                                 FontSize="22"
+                                 FontWeight="Bold" />
+
+                      <Button Grid.Column="1"
+                              Classes="danger"
+                              Content="Luk"
+                              Width="90"
+                              Command="{Binding CloseColorPaletteCommand}" />
+                    </Grid>
+
+                    <TextBlock Text="Klik på en farve for at anvende den med det samme."
+                               Foreground="{StaticResource TextMutedBrush}" />
+
+                    <ItemsControl ItemsSource="{Binding ColorPaletteOptions}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <UniformGrid Columns="5" />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <Button Height="52"
+                                  Margin="6"
+                                  Background="{Binding .}"
+                                  Content=""
+                                  Command="{Binding $parent[Window].DataContext.PickPaletteColorCommand}"
+                                  CommandParameter="{Binding .}" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </StackPanel>
+                </Border>
+              </Border>
+            </Grid>
+          </Grid>
+        </Border>
+      </StackPanel>
+
+    </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</Window>

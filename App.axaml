@@ -1,0 +1,93 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:fluent="clr-namespace:Avalonia.Themes.Fluent;assembly=Avalonia.Themes.Fluent"
+             RequestedThemeVariant="Dark"
+             x:Class="BudgetProgram.App">
+
+  <Application.Resources>
+    <SolidColorBrush x:Key="AppBackgroundBrush" Color="#020B26" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#0D1A45" />
+    <SolidColorBrush x:Key="SurfaceAltBrush" Color="#132656" />
+    <SolidColorBrush x:Key="CardBrush" Color="#122451" />
+    <SolidColorBrush x:Key="AccentBrush" Color="#4E86FF" />
+    <SolidColorBrush x:Key="AccentSoftBrush" Color="#7FA9FF" />
+    <SolidColorBrush x:Key="BorderBrush" Color="#27437D" />
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F3F7FF" />
+    <SolidColorBrush x:Key="TextMutedBrush" Color="#AAB9DC" />
+    <SolidColorBrush x:Key="DangerBrush" Color="#D96B6B" />
+
+    <Thickness x:Key="CardPadding">24</Thickness>
+    <CornerRadius x:Key="CardRadius">24</CornerRadius>
+  </Application.Resources>
+
+  <Application.Styles>
+    <fluent:FluentTheme />
+
+    <Style Selector="Window">
+      <Setter Property="Background" Value="{StaticResource AppBackgroundBrush}" />
+      <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+    </Style>
+
+    <Style Selector="TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+    </Style>
+
+    <Style Selector="TextBox">
+      <Setter Property="Background" Value="#1A2B5C" />
+      <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+      <Setter Property="BorderBrush" Value="#7FA9FF" />
+      <Setter Property="BorderThickness" Value="2" />
+      <Setter Property="Padding" Value="14,10" />
+      <Setter Property="FontSize" Value="16" />
+    </Style>
+
+    <Style Selector="ComboBox">
+      <Setter Property="Background" Value="#1A2B5C" />
+      <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+      <Setter Property="BorderBrush" Value="#7FA9FF" />
+      <Setter Property="BorderThickness" Value="2" />
+      <Setter Property="Padding" Value="12,8" />
+      <Setter Property="FontSize" Value="16" />
+    </Style>
+
+    <Style Selector="Button">
+      <Setter Property="Background" Value="#4B5878" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="16,10" />
+      <Setter Property="FontSize" Value="16" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+
+    <Style Selector="Button.sidebar">
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="Height" Value="52" />
+      <Setter Property="Background" Value="#1B2A57" />
+      <Setter Property="Padding" Value="18,14" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+
+    <Style Selector="Button.accent">
+      <Setter Property="Background" Value="{StaticResource AccentSoftBrush}" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+
+    <Style Selector="Button.danger">
+      <Setter Property="Background" Value="{StaticResource DangerBrush}" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+
+    <Style Selector="ComboBox">
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+
+    <Style Selector="TextBox">
+      <Setter Property="Cursor" Value="IBeam" />
+    </Style>
+  </Application.Styles>
+
+</Application>
